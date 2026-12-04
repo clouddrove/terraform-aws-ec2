@@ -8,7 +8,7 @@ provider "aws" {
 locals {
   environment = "test-app"
   label_order = ["name", "environment"]
-  region      = "us-east-1"
+  region      = "ca-central-1"
 }
 
 ####----------------------------------------------------------------------------------
