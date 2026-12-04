@@ -1,8 +1,13 @@
 ---
 name: Auto Assign PRs
 
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, reopened]
 
   workflow_dispatch:
