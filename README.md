@@ -68,47 +68,6 @@ This table contains both Prerequisites and Providers:
 
 ## Examples
 
-### Quick start
-
-Configure the AWS provider in your root module and pass a subnet and VPC from
-the same region. With the settings below, the module creates one EC2 instance
-and its security group; the example disables the module's optional Elastic IP.
-It adds no inbound access unless you configure
-`ssh_allowed_ip` or `allowed_ip`.
-
-```hcl
-module "ec2" {
-  source  = "clouddrove/ec2/aws"
-  version = "2.1.1"
-
-  name        = "app"
-  environment = "dev"
-  vpc_id      = "vpc-xxxxxxxx"
-  subnet_ids  = ["subnet-xxxxxxxx"]
-
-  instance_count = 1
-  instance_configuration = {
-    ami = {
-      type         = "al2023"
-      architecture = "x86_64"
-      region       = "us-east-1"
-    }
-    instance_type = "t3.micro"
-  }
-
-  enable_key_pair    = false
-  assign_eip_address = false
-}
-```
-
-To allow SSH, set `ssh_allowed_ip` to a trusted CIDR (for example, your
-office/VPN public IP with `/32`) and keep `ssh_allowed_ports = [22]`. Do not
-open SSH to `0.0.0.0/0`. The AWS provider region must match the subnet region.
-
-The `ami.region` field is currently informational: AMI lookup uses the AWS
-provider's configured region. See [`examples/`](./examples) for complete VPC,
-IAM, EBS, and Spot configurations.
-
 **IMPORTANT:** Since the master branch used in source varies based on new modifications, we recommend using the [release versions](https://github.com/clouddrove/terraform-aws-ec2/releases).
 
 📌 For additional usage examples, check the complete list under [`examples/`](./examples) directory.
@@ -186,6 +145,8 @@ Show some love with a ★ on [our GitHub](https://github.com/clouddrove/terrafor
 
 We have [*100+ Terraform modules*][terraform_modules] 🙌. You could consider them finished, but, with enthusiasts like yourself, we are able to ever improve them, so we call our status - improvement in progress.
 
+- [CloudDrove open-source Terraform modules and DevOps tools](https://clouddrove.com/open-source): See our modules by cloud and the DevOps tools we maintain.
+
 - [Terraform Module Registry:](https://registry.terraform.io/namespaces/clouddrove) Discover our Terraform modules here.
 
 - [Terraform Modules for AWS/Azure Modules:](https://github.com/clouddrove/toc) Explore our comprehensive Table of Contents for easy navigation through our documentation for modules pertaining to AWS, Azure & GCP. 
@@ -220,13 +181,13 @@ At [CloudDrove][website], has extensive experience in designing, building & migr
 
 <p align="center">We are <b> The Cloud Experts!</b></p>
 <hr />
-<p align="center">We ❤️  <a href="https://github.com/clouddrove">Open Source</a> and you can check out <a href="https://registry.terraform.io/namespaces/clouddrove">our other modules</a> to get help with your new Cloud ideas.</p>
+<p align="center">We ❤️  <a href="https://clouddrove.com/open-source">open source</a> and you can check out <a href="https://registry.terraform.io/namespaces/clouddrove">our other modules</a> to get help with your new Cloud ideas.</p>
 
   [website]: https://clouddrove.com
   [blog]: https://blog.clouddrove.com
   [slack]: https://www.launchpass.com/devops-talks
   [github]: https://github.com/clouddrove
-  [linkedin]: https://cpco.io/linkedin
+  [linkedin]: https://www.linkedin.com/company/clouddrove
   [twitter]: https://twitter.com/clouddrove/
-  [email]: https://clouddrove.com/contact-us.html
+  [email]: https://clouddrove.com/contact
   [terraform_modules]: https://github.com/clouddrove?utf8=%E2%9C%93&q=terraform-&type=&language=

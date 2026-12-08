@@ -39,7 +39,7 @@
 | environment | Environment (e.g. `prod`, `dev`, `staging`). | `string` | `""` | no |
 | hostname | DNS records to create. | `string` | `"ec2"` | no |
 | iam\_instance\_profile | The IAM Instance Profile to launch the instance with. Specified as the name of the Instance Profile. | `string` | `null` | no |
-| instance\_configuration | Configuration options for the EC2 instance | <pre>object({<br>    ami = optional(object({<br>      type         = string           # al1, al2, al2023, ubuntu<br>      version      = optional(string) # Only for ubuntu<br>      architecture = string           # arm64 or x86_64<br>      region       = string<br>    }), null)<br>    ami_id                               = optional(string, "")<br>    ebs_optimized                        = optional(bool, false)<br>    instance_type                        = string<br>    monitoring                           = optional(bool, false)<br>    associate_public_ip_address          = optional(bool, true)<br>    disable_api_termination              = optional(bool, false)<br>    instance_initiated_shutdown_behavior = optional(string, "stop")<br>    placement_group                      = optional(string, "")<br>    tenancy                              = optional(string, "default")<br>    host_id                              = optional(string, null)<br>    user_data                            = optional(string, "")<br>    user_data_base64                     = optional(string, null)<br>    user_data_replace_on_change          = optional(bool, null)<br>    availability_zone                    = optional(string, null)<br>    get_password_data                    = optional(bool, null)<br>    private_ip                           = optional(string, null)<br>    secondary_private_ips                = optional(list(string), null)<br>    source_dest_check                    = optional(bool, true)<br>    ipv6_address_count                   = optional(number, null)<br>    ipv6_addresses                       = optional(list(string), null)<br>    hibernation                          = optional(bool, false)<br>    root_block_device                    = optional(list(any), [])<br>    ephemeral_block_device               = optional(list(any), [])<br>  })</pre> | <pre>{<br>  "instance_type": "t4g.small"<br>}</pre> | no |
+| instance\_configuration | Configuration options for the EC2 instance | <pre>object({<br>    ami = optional(object({<br>      type         = optional(string, "al2023") # al1, al2, al2023, ubuntu<br>      version      = optional(string)           # Only for ubuntu<br>      architecture = optional(string, "arm64")  # arm64 or x86_64<br>      region       = optional(string)<br>    }), null)<br>    ami_id                               = optional(string, "")<br>    ebs_optimized                        = optional(bool, false)<br>    instance_type                        = string<br>    monitoring                           = optional(bool, false)<br>    associate_public_ip_address          = optional(bool, true)<br>    disable_api_termination              = optional(bool, false)<br>    instance_initiated_shutdown_behavior = optional(string, "stop")<br>    placement_group                      = optional(string, "")<br>    tenancy                              = optional(string, "default")<br>    host_id                              = optional(string, null)<br>    user_data                            = optional(string, "")<br>    user_data_base64                     = optional(string, null)<br>    user_data_replace_on_change          = optional(bool, null)<br>    availability_zone                    = optional(string, null)<br>    get_password_data                    = optional(bool, null)<br>    private_ip                           = optional(string, null)<br>    secondary_private_ips                = optional(list(string), null)<br>    source_dest_check                    = optional(bool, true)<br>    ipv6_address_count                   = optional(number, null)<br>    ipv6_addresses                       = optional(list(string), null)<br>    hibernation                          = optional(bool, false)<br>    root_block_device                    = optional(list(any), [])<br>    ephemeral_block_device               = optional(list(any), [])<br>  })</pre> | <pre>{<br>  "instance_type": "t4g.small"<br>}</pre> | no |
 | instance\_count | Number of instances to launch. | `number` | `0` | no |
 | instance\_metadata\_tags\_enabled | Whether the metadata tag is available. Valid values include enabled or disabled. Defaults to enabled. | `string` | `"disabled"` | no |
 | instance\_profile\_enabled | Flag to control the instance profile creation. | `bool` | `true` | no |
@@ -91,7 +91,7 @@
 |------|-------------|
 | arn | The ARN of the instance. |
 | az | The availability zone of the instance. |
-| instance\_count | The count of instances. |
+| instance\_count | The number of EC2 instances created by this module. |
 | instance\_id | The instance ID. |
 | ipv6\_addresses | A list of assigned IPv6 addresses. |
 | key\_name | The key name of the instance. |
@@ -99,9 +99,10 @@
 | placement\_group | The placement group of the instance. |
 | private\_ip | Private IP of instance. |
 | public\_ip | Public IP of instance (or EIP). |
+| security\_group\_ids | Security group IDs used by the EC2 instances. |
 | spot\_bid\_status | The current bid status of the Spot Instance Request |
 | spot\_instance\_id | The instance ID. |
 | subnet\_id | The EC2 subnet ID. |
-| tags | The instance ID. |
+| tags | Tags applied to resources created by this module. |
 | vpc\_security\_group\_ids | The associated security groups in non-default VPC. |
 
