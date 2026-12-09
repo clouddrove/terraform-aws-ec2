@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 jobs:
   tfsec:
-    if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
+    if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false)  
     uses: clouddrove/github-shared-workflows/.github/workflows/security-tfsec.yml@master
     secrets: inherit
     with:
