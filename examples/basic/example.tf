@@ -9,8 +9,16 @@ provider "aws" {
   region = local.region
 }
 
-## Minimal EC2 example.
-## provide subnet/VPC IDs from your network module or existing VPC.
+locals {
+  name        = "ec2"
+  environment = "test"
+  label_order = ["environment", "name"]
+  region      = "ca-central-1"
+}
+
+##----------------------------------------------------------------------------------
+## Terraform module to create instance module on AWS.
+##----------------------------------------------------------------------------------
 module "ec2" {
   source = "../../"
 

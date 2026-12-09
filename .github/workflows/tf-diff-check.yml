@@ -1,0 +1,42 @@
+---
+name: Terraform Difference Checks
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+  issues: write
+
+on:
+  pull_request:
+    paths:
+      - '**/*.tf'
+      - '*.tf'
+jobs:
+  tf-checks-basic-example:
+    if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
+    with:
+      terraform_directory: './examples/basic/'
+      provider: 'aws'
+      target_branch: 'master'
+      aws_region: 'ca-central-1'
+    secrets: inherit
+  tf-checks-complete-example:
+    if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
+    with:
+      terraform_directory: './examples/complete/'
+      provider: 'aws'
+      target_branch: 'master'
+      aws_region: 'ca-central-1'
+    secrets: inherit
+  tf-checks-spot-instance-example:
+    if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
+    with:
+      terraform_directory: './examples/spot_instance/'
+      provider: 'aws'
+      target_branch: 'master'
+      aws_region: 'ca-central-1'
+    secrets: inherit
