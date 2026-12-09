@@ -35,7 +35,7 @@ jobs:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
     uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      terraform_directory: './examples/spot-instance/'
+      terraform_directory: './examples/spot_instance/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
