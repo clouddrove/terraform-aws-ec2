@@ -43,7 +43,7 @@ module "public_subnets" {
 
 module "iam-role" {
   source             = "clouddrove/iam-role/aws"
-  version            = "1.4.0"
+  version            = "1.5.0"
   name               = "${local.name}-iam-role"
   environment        = local.environment
   label_order        = local.label_order
